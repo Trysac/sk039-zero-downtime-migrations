@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: ana
+      changes:
+        - sql:
+            sql: SET lock_timeout = '5s'
+        - modifyDataType:
+            tableName: accounts
+            columnName: balance
+            newDataType: numeric(20,4)
+  - changeSet:
+      id: 2
+      author: ana
+      changes:
+        - sql:
+            sql: |
+              SET lock_timeout = '5s';
+              CREATE INDEX idx_a ON accounts (balance);
+        - addColumn:
+            tableName: accounts
+            columns:
+              - column:
+                  name: note
+                  type: text

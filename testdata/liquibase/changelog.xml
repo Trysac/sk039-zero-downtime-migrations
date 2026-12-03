@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog">
+  <changeSet id="1" author="ana">
+    <sql>SET lock_timeout = '5s'</sql>
+    <addColumn tableName="users">
+      <column name="age" type="int">
+        <constraints nullable="false"/>
+      </column>
+    </addColumn>
+  </changeSet>
+  <changeSet id="2" author="ana">
+    <sql>SET lock_timeout = '5s'</sql>
+    <createIndex tableName="orders" indexName="idx_orders_customer">
+      <column name="customer_id"/>
+    </createIndex>
+    <renameColumn tableName="users" oldColumnName="fullname" newColumnName="full_name"/>
+  </changeSet>
+  <changeSet id="3" author="ana">
+    <sql>SET lock_timeout = '5s'</sql>
+    <dropColumn tableName="users" columnName="legacy"/>
+    <rollback>
+      <addColumn tableName="users"><column name="legacy" type="int"><constraints nullable="false"/></column></addColumn>
+    </rollback>
+  </changeSet>
+  <changeSet id="4" author="ana">
+    <sql>SET lock_timeout = '5s'</sql>
+    <addColumn tableName="users">
+      <column name="nick" type="text"/>
+    </addColumn>
+    <update tableName="users"><column name="nick" value="x"/></update>
+  </changeSet>
+</databaseChangeLog>
