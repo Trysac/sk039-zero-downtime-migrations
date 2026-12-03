@@ -1,6 +1,6 @@
 ---
 name: zero-downtime-migrations
-description: "Review SQL migration files (Flyway, Liquibase, goose, sqlx) for blocking operations and plan expand/contract changes with no downtime. Works on files only, never on a live database."
+description: "Review SQL migration files (Flyway, Liquibase, goose, sqlx) for blocking operations and plan expand/contract changes with no downtime. Works on files only, never on a live database. Use when a pull request adds or changes database migration files."
 ---
 
 # Zero-downtime migrations
