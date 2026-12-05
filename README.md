@@ -9,7 +9,7 @@ Go, standard library only.
 ## Install
 
 ```sh
-go build -o zero-downtime-migrations .
+go build -o zero-downtime-migrations ./cmd/zero-downtime-migrations
 ```
 
 ## Usage
