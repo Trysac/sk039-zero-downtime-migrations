@@ -1,5 +1,5 @@
-// Command zero-downtime-migrations reviews SQL and Liquibase migration files for blocking operations.
-package main
+// Package zdm reviews SQL and Liquibase migration files for blocking operations.
+package zdm
 
 import (
 	"fmt"
@@ -37,7 +37,8 @@ var (
 	reSqlxNoT  = regexp.MustCompile(`(?im)^\s*--\s*no-transaction\b`)
 )
 
-func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
+// RunCLI runs the command line with args (without the program name) and returns the exit code.
+func RunCLI(args []string, out, errw io.Writer) int { return run(args, out, errw) }
 
 func fail(w io.Writer, msg string) int {
 	fmt.Fprintln(w, "error: "+msg)
@@ -175,7 +176,7 @@ func summaryTool(fs []srcFile) string {
 }
 
 func readText(p string) (string, error) {
-	b, err := os.ReadFile(p)
+	b, err := os.ReadFile(filepath.Clean(p))
 	if err != nil {
 		return "", fmt.Errorf("cannot read %s", filepath.ToSlash(p))
 	}
@@ -184,6 +185,7 @@ func readText(p string) (string, error) {
 }
 
 func collect(path, tool string, single bool) ([]srcFile, error) {
+	path = filepath.Clean(path)
 	st, err := os.Stat(path)
 	if err != nil {
 		return nil, fmt.Errorf("cannot read %s", filepath.ToSlash(path))
