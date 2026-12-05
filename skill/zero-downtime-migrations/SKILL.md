@@ -1,6 +1,8 @@
 ---
 name: zero-downtime-migrations
 description: "Review SQL migration files (Flyway, Liquibase, goose, sqlx) for blocking operations and plan expand/contract changes with no downtime. Works on files only, never on a live database. Use when a pull request adds or changes database migration files."
+metadata:
+  version: "1.0.0"
 ---
 
 # Zero-downtime migrations
@@ -14,6 +16,14 @@ Work on files only. Never connect to a database, never run a migration.
 - Files appear in `db/migration`, `migrations/`, or a Liquibase changelog.
 - A statement uses `CREATE INDEX` without `CONCURRENTLY`, `ALTER COLUMN TYPE`, `RENAME` or `DROP`.
 - A schema change is planned for a system that has active traffic.
+
+## When NOT to use
+
+- Reviewing an EF Core migration: use ef-core-migrations-review.
+- Tuning a slow query rather than a schema change: use postgres-explain-review or mysql-explain-tuning.
+- Choosing tables, keys and indexes for a new schema: use schema-index-design-review.
+- Live lock analysis on a real database: the scanner never connects and cannot know table sizes.
+- Ordering the deploy and rollback around the migration: use deploy-plan-rollback.
 
 ## Flow
 
