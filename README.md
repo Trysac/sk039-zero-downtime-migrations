@@ -12,6 +12,10 @@ Go, standard library only.
 go build -o zero-downtime-migrations ./cmd/zero-downtime-migrations
 ```
 
+## Use it in an agent
+
+To use it in an agent, copy the folder `skill/zero-downtime-migrations/` to where it looks for skills (Claude Code: `~/.claude/skills/`), start a new session and ask for the task ("Is this migration safe to run without downtime?") or call `/zero-downtime-migrations`.
+
 ## Usage
 
 ```sh
